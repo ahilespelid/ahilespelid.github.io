@@ -1,4 +1,4 @@
-import { T, CONTACTS, SALARY } from './content.js';
+import { T, CONTACTS, SALARY, WECHAT_QR, BUDDHA } from './content.js';
 import { REPOS, COLUMNS, YEARS, STACK } from './data.js';
 
 const PAGES = ['home', 'projects', 'stack', 'experience', 'contact'];
@@ -8,7 +8,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8l2.7 8.1h8.5l-6.9 5 2.6 8.1L12 17l-6.9 5 2.6-8.1-6.9-5h8.5z"/></svg>';
 
 let lang = 'zh'; // the site always opens in Chinese; EN and RU are one click away
-let page = 'home', filter = 'all', scene = null;
+let page = 'home', filter = 'all', scene = null, buddha = null;
 
 // ---------- markup of each page
 const view = {
@@ -66,9 +66,9 @@ const view = {
     <div class="stage contact"><h1 class="title cut">${t.contact.title}</h1><p class="lead cut">${t.contact.lead}</p>
       <ul class="reach cut">
         <li><span class="k">${t.contact.city}</span><span class="v">${t.contact.cityValue}</span></li>
-        <li><span class="k">${t.contact.pay}</span><span class="v">${SALARY} ${t.contact.payNote}</span></li>
+        <li><span class="k">${t.contact.pay}</span><span class="v">${SALARY[lang]} ${t.contact.payNote}</span></li>
         ${CONTACTS.filter((c) => c.value && (!c.only || c.only.includes(lang))).map((c) => `<li><span class="k">${c.name[lang] || c.name}</span><span class="v">${c.href ? `<a href="${c.href}"${c.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${c.value}</a>` : c.value}</span><button class="copy" data-copy="${c.value}">${t.contact.copy}</button></li>`).join('')}
-      </ul></div>
+      </ul>${WECHAT_QR ? `<figure class="qr cut"><img src="${WECHAT_QR}" alt="WeChat QR" width="168" height="168"><figcaption>${t.contact.scan}</figcaption></figure>` : ''}</div>
     <footer class="foot"><span>${t.name.join(' ')}</span><span>${t.foot}</span></footer>`,
 };
 
@@ -112,6 +112,7 @@ function go(p, first) {
   if (!first) { const h = $(`#p-${p} h1`); h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; }
   fitName();
   scene?.go(p);
+  buddha?.leave();
   onScroll();
 }
 
@@ -221,4 +222,13 @@ try {
 } catch (err) {
   console.warn('3D is off:', err);
   document.body.classList.add('no3d');
+}
+
+// ---------- the little dancer
+if (BUDDHA && !reduced) {
+  try {
+    const { createBuddha } = await import('./buddha.js');
+    buddha = createBuddha({ greeting: () => T[lang].contact.hello });
+    window.__buddha = buddha;
+  } catch (err) { console.warn('No dancer:', err); }
 }

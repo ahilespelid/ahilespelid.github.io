@@ -1,10 +1,11 @@
 // All words of the résumé. Change a contact or the salary here once, for all three languages.
 
-export const SALARY = '¥60,000–70,000';
+// Monthly salary before tax, one for each language version.
+export const SALARY = { en: '$3,000', zh: '20,000 元', ru: '247 000 руб.' };
 
 // A row with an empty value is not shown on the page. "only" limits a row to some languages.
 export const CONTACTS = [
-  { name: 'WeChat', value: '' },
+  { name: { en: 'WeChat', zh: '微信', ru: 'WeChat' }, value: 'wxid_5koi9rr009jn22' },
   { name: { en: 'Phone in China', zh: '中国手机', ru: 'Телефон в Китае' }, value: '+86 132 6632 5326', href: 'tel:+8613266325326' },
   { name: 'WhatsApp', value: '+7 989 700-48-20', href: 'https://wa.me/79897004820', only: ['en', 'ru'] },
   { name: 'Gmail', value: 'ahilespelid@gmail.com', href: 'mailto:ahilespelid@gmail.com', only: ['en', 'ru'] },
@@ -12,6 +13,12 @@ export const CONTACTS = [
   { name: 'Telegram', value: '@ahilespelid', href: 'https://t.me/ahilespelid' },
   { name: 'GitHub', value: 'github.com/ahilespelid', href: 'https://github.com/ahilespelid' },
 ];
+
+// WeChat QR code: the path to the picture. While it is empty, the block is not shown.
+export const WECHAT_QR = '';
+
+// The little dancing Buddha. Set to false to remove him from the site.
+export const BUDDHA = true;
 
 const URLS = {
   chat: 'https://github.com/ahilespelid/litewms_chat',
@@ -43,7 +50,7 @@ export const T = {
     toProjects: 'See projects', toContact: 'Get in touch', pdf: 'Save as PDF',
     hint: 'Each star on the flag is one of my repositories. There are 121. Point at a star.',
     hintTouch: 'Each star on the flag is one of my repositories. There are 121. Tap a star.',
-    facts: [['City', 'Foshan, China'], ['Monthly salary, before tax', SALARY], ['Goal', 'Category A work permit'], ['In the profession', 'since 2008']],
+    facts: [['City', 'Foshan, China'], ['Monthly salary, before tax', SALARY.en], ['Status', 'Open to job offers'], ['In the profession', 'since 2008']],
     does: {
       title: 'A five-year plan in four sprints',
       items: [
@@ -95,7 +102,7 @@ export const T = {
     },
     contact: {
       title: 'Get in touch', lead: 'Open to a full-time position in Foshan, Guangzhou and Shenzhen, or remotely.',
-      city: 'City', cityValue: 'Foshan, China', pay: 'Salary', payNote: 'a month, before tax', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy',
+      city: 'City', cityValue: 'Foshan, China', pay: 'Salary', payNote: 'a month, before tax', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy', scan: 'Scan in WeChat to add me', hello: 'Ha-ha, welcome!',
     },
     foot: 'Lead Full-Stack Engineer and Security Architect',
     tip: { closed: 'Private repository', open: 'Public repository' },
@@ -112,7 +119,7 @@ export const T = {
     toProjects: '查看项目', toContact: '联系我', pdf: '保存为 PDF',
     hint: '旗帜上的每颗星都是我的一个代码仓库，共 121 个。把鼠标移到星星上看看。',
     hintTouch: '旗帜上的每颗星都是我的一个代码仓库，共 121 个。点一下星星看看。',
-    facts: [['所在城市', '中国佛山'], ['期望月薪（税前）', '60,000–70,000 元'], ['目标', 'A 类工作许可'], ['从业时间', '2008 年至今']],
+    facts: [['所在城市', '中国佛山'], ['期望月薪（税前）', SALARY.zh], ['求职状态', '欢迎工作邀约'], ['从业时间', '2008 年至今']],
     does: {
       title: '五年计划，四个冲刺完成',
       items: [
@@ -164,7 +171,7 @@ export const T = {
     },
     contact: {
       title: '联系我', lead: '期待在佛山、广州、深圳全职工作，也可远程工作。',
-      city: '城市', cityValue: '中国佛山', pay: '期望薪资', payNote: '每月，税前', copy: '复制', copied: '已复制', copyFail: '请手动复制',
+      city: '城市', cityValue: '中国佛山', pay: '期望薪资', payNote: '每月，税前', copy: '复制', copied: '已复制', copyFail: '请手动复制', scan: '微信扫一扫，加我为好友', hello: '哈哈，欢迎！',
     },
     foot: '首席全栈工程师、安全架构师',
     tip: { closed: '私有仓库', open: '公开仓库' },
@@ -181,7 +188,7 @@ export const T = {
     toProjects: 'Смотреть проекты', toContact: 'Связаться', pdf: 'Сохранить в PDF',
     hint: 'Каждая звезда на флаге — мой репозиторий. Их 121. Наведите на любую.',
     hintTouch: 'Каждая звезда на флаге — мой репозиторий. Их 121. Нажмите на любую.',
-    facts: [['Город', 'Фошань, Китай'], ['Зарплата в месяц, до налогов', '60 000–70 000 ¥'], ['Цель', 'Разрешение на работу категории A'], ['В профессии', 'с 2008 года']],
+    facts: [['Город', 'Фошань, Китай'], ['Зарплата в месяц, до налогов', SALARY.ru], ['Статус', 'Готов к предложениям о работе'], ['В профессии', 'с 2008 года']],
     does: {
       title: 'Пятилетка за четыре спринта',
       items: [
@@ -233,7 +240,7 @@ export const T = {
     },
     contact: {
       title: 'Связаться', lead: 'Открыт к постоянной работе в Фошане, Гуанчжоу и Шэньчжэне или удалённо.',
-      city: 'Город', cityValue: 'Фошань, Китай', pay: 'Зарплата', payNote: 'в месяц, до налогов', copy: 'Скопировать', copied: 'Скопировано', copyFail: 'Выделите и скопируйте',
+      city: 'Город', cityValue: 'Фошань, Китай', pay: 'Зарплата', payNote: 'в месяц, до налогов', copy: 'Скопировать', copied: 'Скопировано', copyFail: 'Выделите и скопируйте', scan: 'Отсканируйте в WeChat, чтобы добавить меня', hello: 'Ха-ха, добро пожаловать!',
     },
     foot: 'Ведущий full-stack инженер и архитектор безопасности',
     tip: { closed: 'Закрытый репозиторий', open: 'Открытый репозиторий' },
