@@ -1,5 +1,6 @@
 import { T, CONTACTS, SALARY, WECHAT_QR, BUDDHA } from './content.js';
 import { REPOS, COLUMNS, YEARS, STACK } from './data.js';
+import { about } from './about.js';
 
 const PAGES = ['home', 'projects', 'stack', 'experience', 'contact'];
 const $ = (s, r = document) => r.querySelector(s);
@@ -183,12 +184,16 @@ function showTip(repo, x, y) {
   const t = T[lang].tip, key = `${lang}${repo.id}`;
   if (tip.dataset.key !== key) {
     tip.dataset.key = key;
-    tip.innerHTML = '<b></b><span></span>';
-    tip.firstChild.textContent = repo.name || (repo.open ? t.open : t.closed);
-    tip.lastChild.textContent = [repo.lang, repo.year].filter(Boolean).join(', ');
+    tip.innerHTML = '<b></b><span></span><p></p>';
+    tip.firstChild.textContent = repo.name.replace(/_/g, '_\u200b') || (repo.open ? t.open : t.closed);
+    tip.children[1].textContent = [repo.lang, repo.year].filter(Boolean).join(', ');
+    tip.lastChild.textContent = about(repo, lang) || t.other;
   }
   const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.transform = `translate(${Math.max(8, Math.min(innerWidth - w - 8, x + 18))}px,${Math.max(8, Math.min(innerHeight - h - 8, y - h - 14))}px)`;
+  // beside the star: right or left of it, then above or below, always inside the window
+  const left = Math.max(8, Math.min(innerWidth - w - 8, x + 18 + w > innerWidth - 8 && x - 18 - w >= 8 ? x - 18 - w : x + 18));
+  const top = Math.max(8, Math.min(innerHeight - h - 8, y - h - 14 < 72 ? y + 18 : y - h - 14));
+  tip.style.transform = `translate(${left}px,${top}px)`;
 }
 function placeLabels(out) {
   const box = $('#p-stack .collabels');
@@ -215,7 +220,9 @@ try {
   };
   addEventListener('pointermove', aim, { passive: true });
   addEventListener('pointerdown', aim, { passive: true });
-  document.addEventListener('pointerleave', () => scene.leave());
+  // a finger leaves the screen right after a tap: keep the note until the next tap or scroll
+  document.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') scene.leave(); });
+  addEventListener('scroll', () => { if (matchMedia('(hover: none)').matches) scene.leave(); }, { passive: true });
   onScroll();
   scene.start();
   window.__scene = scene;

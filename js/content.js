@@ -105,7 +105,7 @@ export const T = {
       city: 'City', cityValue: 'Foshan, China', pay: 'Salary', payNote: 'a month, before tax', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy', scan: 'Scan in WeChat to add me', hello: 'Ha-ha, welcome!',
     },
     foot: 'Lead Full-Stack Engineer and Security Architect',
-    tip: { closed: 'Private repository', open: 'Public repository' },
+    tip: { closed: 'Private repository', open: 'Public repository', other: 'Private project. I show this code only in person.' },
   },
 
   // ------------------------------------------------------------------ Chinese
@@ -174,7 +174,7 @@ export const T = {
       city: '城市', cityValue: '中国佛山', pay: '期望薪资', payNote: '每月，税前', copy: '复制', copied: '已复制', copyFail: '请手动复制', scan: '微信扫一扫，加我为好友', hello: '哈哈，欢迎！',
     },
     foot: '首席全栈工程师、安全架构师',
-    tip: { closed: '私有仓库', open: '公开仓库' },
+    tip: { closed: '私有仓库', open: '公开仓库', other: '私有项目，代码仅当面展示。' },
   },
 
   // ------------------------------------------------------------------ Russian
@@ -243,6 +243,6 @@ export const T = {
       city: 'Город', cityValue: 'Фошань, Китай', pay: 'Зарплата', payNote: 'в месяц, до налогов', copy: 'Скопировать', copied: 'Скопировано', copyFail: 'Выделите и скопируйте', scan: 'Отсканируйте в WeChat, чтобы добавить меня', hello: 'Ха-ха, добро пожаловать!',
     },
     foot: 'Ведущий full-stack инженер и архитектор безопасности',
-    tip: { closed: 'Закрытый репозиторий', open: 'Открытый репозиторий' },
+    tip: { closed: 'Закрытый репозиторий', open: 'Открытый репозиторий', other: 'Закрытый проект. Код показываю только лично.' },
   },
 };
