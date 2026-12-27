@@ -167,7 +167,7 @@ h1 span{display:block;line-height:.86;white-space:nowrap}h1 b{font-weight:inheri
 .reach a{text-decoration:none}.reach a:hover{text-decoration:underline;text-underline-offset:5px}
 .copy{min-height:44px;padding:0 12px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .qr{display:flex;align-items:center;gap:18px;margin-top:22px}
-.qr img{display:block;width:168px;height:168px;background:#fff;padding:10px}
+.qr img{display:block;flex:none;width:205px;height:205px}
 .qr figcaption{font:800 24px/1.1 var(--poster);max-width:11em}
 :lang(zh) .qr figcaption{font:700 19px/1.35 var(--text)}
 @media(min-width:901px) and (min-height:620px){.stage.contact .qr{position:absolute;right:var(--gut);bottom:26px;margin:0;flex-direction:column;align-items:flex-end;text-align:right;gap:10px}}

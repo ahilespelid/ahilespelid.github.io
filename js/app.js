@@ -68,7 +68,7 @@ const view = {
         <li><span class="k">${t.contact.city}</span><span class="v">${t.contact.cityValue}</span></li>
         <li><span class="k">${t.contact.pay}</span><span class="v">${SALARY[lang]} ${t.contact.payNote}</span></li>
         ${CONTACTS.filter((c) => c.value && (!c.only || c.only.includes(lang))).map((c) => `<li><span class="k">${c.name[lang] || c.name}</span><span class="v">${c.href ? `<a href="${c.href}"${c.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${c.value}</a>` : c.value}</span><button class="copy" data-copy="${c.value}">${t.contact.copy}</button></li>`).join('')}
-      </ul>${WECHAT_QR ? `<figure class="qr cut"><img src="${WECHAT_QR}" alt="WeChat QR" width="168" height="168"><figcaption>${t.contact.scan}</figcaption></figure>` : ''}</div>
+      </ul>${WECHAT_QR ? `<figure class="qr cut"><img src="${WECHAT_QR}" alt="WeChat QR" width="205" height="205"><figcaption>${t.contact.scan}</figcaption></figure>` : ''}</div>
     <footer class="foot"><span>${t.name.join(' ')}</span><span>${t.foot}</span></footer>`,
 };
 

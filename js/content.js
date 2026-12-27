@@ -15,7 +15,7 @@ export const CONTACTS = [
 ];
 
 // WeChat QR code: the path to the picture. While it is empty, the block is not shown.
-export const WECHAT_QR = '';
+export const WECHAT_QR = 'img/wechat-qr.png';
 
 // The little dancing Buddha. Set to false to remove him from the site.
 export const BUDDHA = true;

@@ -127,11 +127,17 @@ export function createBuddha({ greeting }) {
   const me = { x: -80, y: floor(), dir: 1, on: null, mode: 'run', t: 0, goal: innerWidth * 0.35, dance: 0, len: 0, from: null, air: 0, hops: 1, start: 0, side: 1, spin: 0 };
   const half = () => H * 0.3;
   const range = () => { const s = me.on ? spot(me.on) : { left: 0, right: innerWidth }; const pad = min(H * 0.24, (s.right - s.left) / 2); return [max(half(), s.left + pad), min(innerWidth - half(), s.right - pad)]; };
+  // the same, but on the floor he stops short of the WeChat code, so that it can always be scanned
+  const clear = () => {
+    const [a, b] = range(), el = !me.on && document.querySelector('.page.on .qr img'); if (!el) return [a, b];
+    const q = el.getBoundingClientRect(), pad = half() + 12; if (q.top > floor() || q.bottom < floor() - H * 1.4) return [a, b];
+    return q.left > innerWidth - q.right ? [a, max(a, min(b, q.left - pad))] : [min(b, max(a, q.right + pad)), b];
+  };
   const ground = () => (me.on ? spot(me.on).top + 2 : floor());
   const set = (mode, len = 0) => { me.mode = mode; me.t = 0; me.len = len; me.air = 0; };
   const HOP = 0.62; // seconds for one hop
   function runOn() { // he hops at least a third of the way
-    const [a, b] = range(), w = max(0, b - a), right = me.x < a + w * rnd(0.3, 0.7);
+    const [a, b] = clear(), w = max(0, b - a), right = me.x < a + w * rnd(0.3, 0.7);
     me.goal = right ? min(b, me.x + w * rnd(0.33, 0.95)) : max(a, me.x - w * rnd(0.33, 0.95));
     travel();
   }
@@ -139,7 +145,7 @@ export function createBuddha({ greeting }) {
   function dance(k = Math.floor(rnd(0, DANCES.length)), len = rnd(2.4, 4)) { me.dance = k; set('dance', k === 3 ? 2 * 0.95 : k === 5 ? 2.3 : len); }
   function jump(el) {
     me.from = { x: me.x, y: me.y }; me.on = el;
-    const [a, b] = range(); me.goal = b < a ? (a + b) / 2 : min(b, max(a, me.x + rnd(-140, 140)));
+    const [a, b] = clear(); me.goal = b < a ? (a + b) / 2 : min(b, max(a, me.x + rnd(-140, 140)));
     me.dir = me.goal >= me.x ? 1 : -1; me.spin = Math.random() < 0.3 ? 360 * me.dir : 0;
     set('jump', min(1.1, 0.55 + hypot(me.goal - me.x, ground() - me.y) / 1100));
   }
